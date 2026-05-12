@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roofing Contractor Western Colorado | 1776 Contractors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #1a2f45;
+    --rust: #b84a2e;
+    --rust-light: #d4623f;
+    --rust-pale: #f5ede8;
+    --cream: #f9f5ef;
+    --warm-gray: #7a7065;
+    --text: #1a1410;
+    --text-muted: #5a5248;
+    --white: #ffffff;
+    --border: rgba(0,0,0,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,27,42,0.96);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--rust-light); }
+  .nav-cta {
+    background: var(--rust);
+    color: var(--white);
+    border: none;
+    padding: 0.55rem 1.25rem;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: background 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .nav-cta:hover { background: var(--rust-light); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.02) 40px,
+        rgba(255,255,255,0.02) 41px
+      );
+  }
+  .hero-accent {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent 40%, rgba(184,74,46,0.12) 100%);
+    clip-path: polygon(30% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+  .hero-roof-silhouette {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 60%;
+    height: 65%;
+    opacity: 0.06;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 6rem 2rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(184,74,46,0.2);
+    border: 1px solid rgba(184,74,46,0.4);
+    color: #f0a488;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #f0a488;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--rust-light);
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--rust);
+    color: var(--white);
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--rust-light); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    padding: 0.9rem 2rem;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.05); }
+
+  /* Hero stats */
+  .hero-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 1.5rem;
+    animation: slideUp 0.6s ease both;
+  }
+  .stat-card:nth-child(1) { animation-delay: 0.1s; }
+  .stat-card:nth-child(2) { animation-delay: 0.2s; }
+  .stat-card:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 0.35rem;
+  }
+  .stat-number span { color: var(--rust-light); }
+  .stat-label {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 400;
+  }
+
+  /* ─── TRUST BAR ─── */
+  .trust-bar {
+    background: var(--navy-mid);
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .trust-icon {
+    width: 20px; height: 20px;
+    color: var(--rust-light);
+  }
+
+  /* ─── URGENCY BANNER ─── */
+  .urgency-banner {
+    background: var(--rust);
+    color: var(--white);
+    text-align: center;
+    padding: 0.9rem 2rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .urgency-banner strong { font-weight: 700; }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+  /* ─── SERVICES ─── */
+  .services { background: var(--white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 3rem;
+  }
+  .service-card {
+    background: var(--white);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .service-card:hover { background: var(--rust-pale); }
+  .service-icon {
+    width: 44px; height: 44px;
+    background: var(--rust-pale);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+  .service-icon svg { width: 22px; height: 22px; stroke: var(--rust); fill: none; stroke-width: 1.8; }
+  .service-card h3 {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--navy);
+    margin-bottom: 0.6rem;
+  }
+  .service-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* ─── WHY US ─── */
+  .why-us { background: var(--navy); }
+  .why-us .section-title { color: var(--white); }
+  .why-us .section-sub { color: rgba(255,255,255,0.55); }
+  .why-us .section-eyebrow { color: var(--rust-light); }
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .reason {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+  .reason-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--rust-light);
+    opacity: 0.5;
+    line-height: 1;
+    min-width: 2.5rem;
+  }
+  .reason h4 {
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+    font-size: 1rem;
+  }
+  .reason p {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials { background: var(--cream); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .testimonial {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    position: relative;
+  }
+  .testimonial::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--rust-pale);
+    position: absolute;
+    top: 0.5rem; left: 1.25rem;
+    line-height: 1;
+  }
+  .stars {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 1rem;
+  }
+  .star { color: #e8a020; font-size: 1rem; }
+  .testimonial p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+    font-style: italic;
+  }
+  .testimonial-author {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--navy);
+  }
+  .testimonial-loc {
+    font-size: 0.8rem;
+    color: var(--warm-gray);
+  }
+
+  /* ─── PROCESS ─── */
+  .process { background: var(--white); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+    margin-top: 3rem;
+  }
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 28px; left: 12.5%; right: 12.5%;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--rust) 0px, var(--rust) 8px, transparent 8px, transparent 16px);
+    z-index: 0;
+  }
+  .step {
+    text-align: center;
+    padding: 0 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .step-circle {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.25rem;
+    border: 3px solid var(--cream);
+  }
+  .step h4 {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+  }
+  .step p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ─── CTA SECTION ─── */
+  .cta-section {
+    background: var(--rust);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--white);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+  .cta-section p {
+    color: rgba(255,255,255,0.8);
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+  .cta-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-white {
+    background: var(--white);
+    color: var(--rust);
+    border: none;
+    padding: 1rem 2.25rem;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-white:hover { background: #f5f0eb; transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid rgba(255,255,255,0.5);
+    padding: 1rem 2.25rem;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.9); }
+
+  /* ─── MATERIALS ─── */
+  .materials { background: var(--cream); }
+  .materials-flex {
+    display: flex;
+    gap: 3rem;
+    align-items: flex-start;
+    margin-top: 3rem;
+  }
+  .materials-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .material-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--white);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .material-item:hover { border-color: var(--rust); box-shadow: 0 2px 12px rgba(184,74,46,0.1); }
+  .material-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--rust);
+    flex-shrink: 0;
+  }
+  .material-item h4 { font-weight: 600; font-size: 0.95rem; color: var(--navy); margin-bottom: 0.15rem; }
+  .material-item p { font-size: 0.83rem; color: var(--text-muted); }
+  .materials-visual {
+    flex: 1.2;
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 2.5rem;
+    color: var(--white);
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+  }
+  .materials-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(-45deg, transparent, transparent 30px, rgba(255,255,255,0.015) 30px, rgba(255,255,255,0.015) 31px);
+  }
+  .materials-visual-content { position: relative; z-index: 1; }
+  .materials-visual h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+  .materials-visual p {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    padding: 3rem 2rem 2rem;
+    color: rgba(255,255,255,0.5);
+  }
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 1.5rem;
+  }
+  .footer-brand .nav-logo { font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .footer-brand p { font-size: 0.85rem; max-width: 260px; line-height: 1.6; }
+  .footer-contact a {
+    display: block;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+  .footer-contact a:hover { color: var(--white); }
+  .footer-phone {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--white) !important;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    font-size: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .hero-content { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { flex-direction: row; flex-wrap: wrap; }
+    .stat-card { flex: 1; min-width: 140px; }
+    .reasons-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .steps::before { display: none; }
+    .materials-flex { flex-direction: column; }
+    .trust-bar { gap: 1.5rem; }
+  }
+  @media (max-width: 520px) {
+    .steps { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>1776</span> Contractors</div>
+  <a href="tel:9707781776" class="nav-cta">Call (970) 778-1776</a>
+</nav>
+
+<!-- URGENCY BANNER -->
+<div class="urgency-banner">
+  <strong>Storm Season is Here.</strong> Schedule your free roof inspection before damage becomes a costly emergency.
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-accent"></div>
+  <svg class="hero-roof-silhouette" viewBox="0 0 600 400" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="300,20 580,180 580,380 20,380 20,180"/>
+    <rect x="220" y="240" width="160" height="140" fill="white"/>
+    <rect x="60" y="270" width="80" height="40" fill="white"/>
+    <rect x="460" y="270" width="80" height="40" fill="white"/>
+  </svg>
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge">Serving Western Colorado</div>
+      <h1>Your Roof<br>Deserves a <em>Real</em><br>Craftsman.</h1>
+      <p class="hero-sub">Colorado's harsh weather doesn't wait — and neither should you. 1776 Contractors delivers expert roof replacement, repair, and installation backed by decades of local experience.</p>
+      <div class="hero-actions">
+        <a href="tel:9707781776" class="btn-primary">Get a Free Estimate</a>
+        <a href="#services" class="btn-outline">See Our Services</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-number">300<span>+</span></div>
+        <div class="stat-label">Years of combined team experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number"><span>#</span>1</div>
+        <div class="stat-label">Rated contractor in Montrose &amp; Delta County</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">100<span>%</span></div>
+        <div class="stat-label">Licensed, insured &amp; vetted crew on every job</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Licensed &amp; Insured
+  </div>
+  <div class="trust-item">
+    <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+    Free Estimates
+  </div>
+  <div class="trust-item">
+    <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20,6 9,17 4,12"/></svg>
+    Satisfaction Guaranteed
+  </div>
+  <div class="trust-item">
+    <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+    Local Western Colorado Team
+  </div>
+  <div class="trust-item">
+    <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+    5-Star Rated on Google
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-eyebrow">What We Do</p>
+      <h2 class="section-title">Full-Service Roofing,<br>Start to Finish</h2>
+      <p class="section-sub">From a missing shingle after a hailstorm to a complete roof system on a new build — we handle it all with precision and care.</p>
+    </div>
+    <div class="services-grid fade-in">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        </div>
+        <h3>Roof Replacement</h3>
+        <p>Full tear-off and replacement with premium materials. We handle the entire project from prep to final cleanup — no subcontractors.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+        </div>
+        <h3>Storm &amp; Hail Repair</h3>
+        <p>Colorado storms are unforgiving. We provide fast, expert repair and can work directly with your insurance adjuster to simplify claims.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <h3>New Roof Installation</h3>
+        <p>Building new? Our team coordinates with your GC or acts as the lead on your residential or commercial roofing system from day one.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3>Roof Inspections</h3>
+        <p>Don't wait for a leak to know your roof's condition. We provide thorough inspections with clear findings and honest recommendations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIALS -->
+<section class="materials">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-eyebrow">Materials We Use</p>
+      <h2 class="section-title">Built to Outlast<br>Colorado's Weather</h2>
+    </div>
+    <div class="materials-flex fade-in">
+      <div class="materials-list">
+        <div class="material-item">
+          <div class="material-dot"></div>
+          <div>
+            <h4>Asphalt Shingles</h4>
+            <p>Affordable, durable, and proven in mountain climates. Available in dozens of styles and colors.</p>
+          </div>
+        </div>
+        <div class="material-item">
+          <div class="material-dot"></div>
+          <div>
+            <h4>Metal Roofing</h4>
+            <p>Exceptional longevity and snow-shedding performance. Ideal for Colorado's high-altitude winters.</p>
+          </div>
+        </div>
+        <div class="material-item">
+          <div class="material-dot"></div>
+          <div>
+            <h4>Tile &amp; Specialty Materials</h4>
+            <p>Unique aesthetic with lasting performance. We work with whatever fits your home's design and budget.</p>
+          </div>
+        </div>
+        <div class="material-item">
+          <div class="material-dot"></div>
+          <div>
+            <h4>Premium Underlayment &amp; Ventilation</h4>
+            <p>The parts you don't see are just as important. We never cut corners on moisture barriers or attic ventilation.</p>
+          </div>
+        </div>
+      </div>
+      <div class="materials-visual">
+        <div class="materials-visual-content">
+          <h3>We Source Only What We'd Use on Our Own Homes.</h3>
+          <p>Every product we install comes from manufacturers we trust. If it doesn't pass our quality standard, it doesn't go on your roof — period.</p>
+          <a href="tel:9707781776" class="btn-primary">Talk to a Roofing Expert</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-eyebrow">Why 1776</p>
+      <h2 class="section-title">We Do Things Differently</h2>
+      <p class="section-sub">In an industry full of fly-by-night outfits, we're the local team you'll still be calling ten years from now.</p>
+    </div>
+    <div class="reasons-grid fade-in">
+      <div class="reason">
+        <div class="reason-num">01</div>
+        <div>
+          <h4>Local Roots, Real Accountability</h4>
+          <p>We live here. We're not a national franchise or a storm-chasing crew. Our reputation lives and dies in this community.</p>
+        </div>
+      </div>
+      <div class="reason">
+        <div class="reason-num">02</div>
+        <div>
+          <h4>No Bait-and-Switch Pricing</h4>
+          <p>Your estimate is your price. We spell out exactly what's included before a single nail is driven, so there are no surprises at the end.</p>
+        </div>
+      </div>
+      <div class="reason">
+        <div class="reason-num">03</div>
+        <div>
+          <h4>A Dedicated Project Manager</h4>
+          <p>One point of contact from estimate to final walkthrough. You'll always know who to call and what's happening on your project.</p>
+        </div>
+      </div>
+      <div class="reason">
+        <div class="reason-num">04</div>
+        <div>
+          <h4>We Clean Up After Ourselves</h4>
+          <p>Every nail, every scrap, every wrapper. We use magnetic sweepers and perform a meticulous site cleanup before we leave.</p>
+        </div>
+      </div>
+      <div class="reason">
+        <div class="reason-num">05</div>
+        <div>
+          <h4>Financing Available</h4>
+          <p>A new roof is a big investment. We offer flexible financing options so you don't have to delay necessary work for your budget.</p>
+        </div>
+      </div>
+      <div class="reason">
+        <div class="reason-num">06</div>
+        <div>
+          <h4>We Stand Behind Our Work</h4>
+          <p>Workmanship warranty on every job. If something isn't right, we make it right. That's our promise to every homeowner we serve.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="container">
+    <div class="fade-in" style="text-align:center; margin-bottom: 0;">
+      <p class="section-eyebrow">How It Works</p>
+      <h2 class="section-title">From Call to Completion</h2>
+      <p class="section-sub" style="margin: 0 auto;">No confusion, no runaround. Here's exactly what happens when you work with 1776.</p>
+    </div>
+    <div class="steps fade-in">
+      <div class="step">
+        <div class="step-circle">1</div>
+        <h4>Free Inspection</h4>
+        <p>We assess your roof and document everything with photos. No pressure, no obligation.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">2</div>
+        <h4>Clear Estimate</h4>
+        <p>You get a detailed written quote explaining scope, materials, and timeline in plain English.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <h4>Expert Installation</h4>
+        <p>Our vetted crew gets to work. Your project manager keeps you updated throughout.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">4</div>
+        <h4>Final Walkthrough</h4>
+        <p>We walk the roof with you, answer every question, and don't consider it done until you do.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-eyebrow">What Homeowners Say</p>
+      <h2 class="section-title">Real Results from Real Neighbors</h2>
+    </div>
+    <div class="testimonials-grid fade-in">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>After a bad hailstorm, I was nervous about the whole process. 1776 handled everything — even talked with my insurance adjuster directly. The roof looks incredible and they were done in two days.</p>
+        <div class="testimonial-author">Sarah M.</div>
+        <div class="testimonial-loc">Montrose, CO</div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>I got three quotes. 1776 wasn't the cheapest, but they were the only ones who actually walked the roof with me and explained everything they found. That honesty was worth every penny.</p>
+        <div class="testimonial-author">Dave K.</div>
+        <div class="testimonial-loc">Delta, CO</div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>They showed up on time every day, cleaned up before they left, and finished a day early. The attention to detail was something I haven't seen from other contractors. Highly recommend.</p>
+        <div class="testimonial-author">Patricia L.</div>
+        <div class="testimonial-loc">Cedaredge, CO</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Don't Wait for a Leak to Tell You There's a Problem.</h2>
+  <p>A free roof inspection costs you nothing. The peace of mind it gives you is priceless. Schedule yours today — we serve Montrose, Delta, Cedaredge, Ouray, and all of Western Colorado.</p>
+  <div class="cta-actions">
+    <a href="tel:9707781776" class="btn-white">Call (970) 778-1776</a>
+    <a href="https://www.1776remodels.com/contact" class="btn-ghost">Request Online →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo"><span>1776</span> Contractors</div>
+      <p>Western Colorado's trusted roofing and remodeling contractor. Serving Montrose, Delta, Cedaredge, Ouray, Ridgway, and surrounding communities.</p>
+    </div>
+    <div class="footer-contact">
+      <a href="tel:9707781776" class="footer-phone">(970) 778-1776</a>
+      <a href="mailto:1776contractors@gmail.com">1776contractors@gmail.com</a>
+      <a href="#">19998 Joy Rd, Austin, CO 81410</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 1776 Contractors Inc. All rights reserved.</span>
+    <span>Licensed &amp; Insured · Western Colorado</span>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
